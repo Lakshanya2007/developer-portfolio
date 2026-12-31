@@ -1,0 +1,1146 @@
+/* ==========================================================================
+   Workspace, Navigation and Shared UI Styles
+   Built on the shared tokens and dark theme.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. App Shell & Canvas Rhythm
+   -------------------------------------------------------------------------- */
+.app-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--space-24) + env(safe-area-inset-bottom, 0px));
+}
+
+.main-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding-top: var(--space-8);
+}
+
+/* --------------------------------------------------------------------------
+   2. Shared Interactive Primitives (Buttons, Links, Badges)
+   -------------------------------------------------------------------------- */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  border: var(--border-width-thin) solid var(--border-default);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.ui-btn--primary {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--palette-ivory);
+}
+
+.ui-btn--primary:hover {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+.ui-btn--secondary {
+  background-color: var(--bg-surface-subtle);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.ui-btn--secondary:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.ui-btn--ghost {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
+.ui-btn--ghost:hover {
+  background-color: var(--bg-surface-subtle);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.ui-btn--icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background-color: var(--bg-surface-subtle);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+.ui-btn--icon:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+}
+
+.ui-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  border-bottom: var(--border-width-thin) solid var(--border-default);
+  padding-bottom: 2px;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.ui-link:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px var(--space-2);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-wide);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-secondary);
+}
+
+.ui-badge--violet {
+  background-color: var(--accent-primary-soft);
+  border-color: var(--accent-primary-border);
+  color: var(--text-primary);
+}
+
+.ui-badge--burgundy {
+  background-color: var(--accent-secondary-soft);
+  border-color: var(--accent-secondary-border);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Top Navigation Bar
+   -------------------------------------------------------------------------- */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background-color: var(--bg-bar);
+  border-bottom: var(--border-width-thin) solid var(--border-subtle);
+}
+
+.top-nav__inner {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.top-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  flex-shrink: 0;
+}
+
+.top-nav__brand-mark {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-primary);
+  border-radius: 2px;
+}
+
+.top-nav__brand-name {
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.top-nav__brand-tag {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.top-nav__links {
+  display: none;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.top-nav__link {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-muted);
+  border-radius: var(--radius-xs);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.top-nav__link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-surface-subtle);
+}
+
+.top-nav__link.is-active {
+  color: var(--text-primary);
+  background-color: var(--accent-primary-soft);
+}
+
+.top-nav__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: var(--space-3);
+  right: var(--space-3);
+  bottom: 2px;
+  height: 1.5px;
+  background-color: var(--accent-primary);
+}
+
+.top-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.top-nav__menu-toggle {
+  display: inline-flex;
+}
+
+.top-nav__mobile-drawer {
+  border-top: var(--border-width-thin) solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+}
+
+.top-nav__mobile-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  padding-block: var(--space-3);
+}
+
+.top-nav__mobile-link {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-elevated);
+}
+
+.top-nav__mobile-link.is-active {
+  color: var(--text-primary);
+  border-color: var(--accent-primary-border);
+  background-color: var(--accent-primary-soft);
+}
+
+/* --------------------------------------------------------------------------
+   4. Homepage Editorial Intro
+   -------------------------------------------------------------------------- */
+.hero-intro {
+  padding-bottom: var(--space-6);
+  border-bottom: var(--border-width-thin) solid var(--border-subtle);
+}
+
+.hero-intro__grid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.hero-intro__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.hero-intro__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
+}
+
+.hero-intro__headline {
+  font-size: clamp(1.85rem, 1.4rem + 2vw, 3.1rem);
+  font-weight: var(--weight-semibold);
+  line-height: 1.08;
+  letter-spacing: var(--tracking-tight);
+  max-width: 22ch;
+}
+
+.hero-intro__emphasis {
+  font-size: 1.08em;
+  color: var(--accent-primary);
+}
+
+.hero-intro__summary {
+  margin-top: var(--space-4);
+  max-width: 62ch;
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.hero-intro__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: var(--border-width-thin) solid var(--border-default);
+  background-color: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+}
+
+.hero-intro__meta-row {
+  padding: var(--space-3) var(--space-4);
+  border-right: var(--border-width-thin) solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hero-intro__meta-row:last-child {
+  border-right: 0;
+}
+
+.hero-intro__meta-label {
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-wider);
+  color: var(--text-muted);
+}
+
+.hero-intro__meta-value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Desktop Workspace & Window Architecture
+   -------------------------------------------------------------------------- */
+.workspace-section {
+  scroll-margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.workspace-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 30px;
+}
+
+.workspace-bar__title {
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  color: var(--text-muted);
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.workspace-col-left,
+.workspace-col-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* Focus mode layout when a single window is expanded */
+.workspace-grid--focused-profile,
+.workspace-grid--focused-current,
+.workspace-grid--focused-projects {
+  grid-template-columns: 1fr;
+}
+
+.workspace-grid--focused-projects .workspace-col-right {
+  order: -1;
+}
+
+/* Window Frame */
+.ui-window {
+  background-color: var(--bg-elevated);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard);
+}
+
+.ui-window:hover {
+  border-color: var(--border-strong);
+}
+
+.ui-window--focused {
+  border-color: var(--accent-primary-border);
+  box-shadow: var(--shadow-md);
+}
+
+.ui-window__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--bg-secondary);
+  border-bottom: var(--border-width-thin) solid var(--border-subtle);
+}
+
+.ui-window--collapsed .ui-window__bar {
+  border-bottom-color: transparent;
+}
+
+.ui-window__title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ui-window__glyph {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background-color: var(--border-strong);
+}
+
+.ui-window--violet .ui-window__glyph {
+  background-color: var(--accent-primary);
+}
+
+.ui-window--burgundy .ui-window__glyph {
+  background-color: var(--accent-secondary);
+}
+
+.ui-window__filename {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.ui-window__index {
+  display: none;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.ui-window__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.ui-window__status {
+  display: none;
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-wider);
+  color: var(--text-muted);
+  padding-right: var(--space-2);
+}
+
+.ui-window__control-btn {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.ui-window__control-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-surface-hover);
+}
+
+.ui-window__body {
+  padding: var(--space-5);
+}
+
+/* --------------------------------------------------------------------------
+   6. Window 1: Profile
+   -------------------------------------------------------------------------- */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.profile-card__role {
+  font-size: var(--text-xs);
+  color: var(--accent-primary);
+  letter-spacing: var(--tracking-wide);
+  margin-bottom: var(--space-2);
+}
+
+.profile-card__name {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.profile-card__tagline {
+  margin-top: var(--space-2);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.profile-card__bio {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.profile-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.profile-card__footer {
+  padding-top: var(--space-2);
+  border-top: var(--border-width-thin) solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.profile-card__github {
+  font-family: var(--font-mono);
+}
+
+/* --------------------------------------------------------------------------
+   7. Window 2: Current focus
+   -------------------------------------------------------------------------- */
+.log-stream {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.log-stream__caption {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.log-stream__list {
+  display: flex;
+  flex-direction: column;
+  border-top: var(--border-width-thin) solid var(--border-subtle);
+}
+
+.log-entry {
+  border-bottom: var(--border-width-thin) solid var(--border-subtle);
+}
+
+.log-entry__trigger {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-3) var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.log-entry__trigger:hover {
+  background-color: var(--bg-surface-subtle);
+}
+
+.log-entry__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-wide);
+}
+
+.log-entry__code {
+  color: var(--accent-secondary-text);
+  font-weight: var(--weight-medium);
+}
+
+.log-entry__area {
+  color: var(--text-muted);
+}
+
+.log-entry__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.log-entry__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+}
+
+.log-entry__right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.log-entry__status {
+  font-size: 0.65rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface-subtle);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.log-entry.is-expanded .log-entry__status {
+  border-color: var(--accent-secondary-border);
+  background-color: var(--accent-secondary-soft);
+  color: var(--text-primary);
+}
+
+.log-entry__chevron {
+  color: var(--text-muted);
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.log-entry__chevron.is-rotated {
+  transform: rotate(90deg);
+  color: var(--text-primary);
+}
+
+.log-entry__note-wrap {
+  overflow: hidden;
+}
+
+.log-entry__note {
+  padding: 0 var(--space-2) var(--space-3) var(--space-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   8. Window 3: Selected projects
+   -------------------------------------------------------------------------- */
+.projects-folder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.projects-folder__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project-item {
+  width: 100%;
+  text-align: left;
+  padding: var(--space-4);
+  border-radius: var(--radius-xs);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  background-color: var(--bg-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.project-item:hover {
+  border-color: var(--border-default);
+  background-color: var(--bg-surface-hover);
+}
+
+.project-item.is-selected {
+  border-color: var(--accent-primary-border);
+  background-color: var(--accent-primary-soft);
+}
+
+.project-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.project-item__id {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.project-item.is-selected .project-item__id {
+  color: var(--accent-primary);
+}
+
+.project-item__scope {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.project-item__title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.project-item__desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.project-item__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+/* Preview Inspector Pane */
+.project-preview {
+  padding: var(--space-4);
+  border-radius: var(--radius-xs);
+  border: var(--border-width-thin) solid var(--border-default);
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.project-preview__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.project-preview__label {
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-widest);
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.project-preview__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.project-preview__details {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+.project-preview__subhead {
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-widest);
+  color: var(--text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.project-preview__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-preview__list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+}
+
+.project-preview__bullet {
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background-color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.project-preview__footer {
+  padding-top: var(--space-3);
+  border-top: var(--border-width-thin) solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.project-preview__stack-line {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   11. Floating Bottom Navigation Dock
+   -------------------------------------------------------------------------- */
+.dock-wrapper {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-header);
+  display: flex;
+  justify-content: center;
+  padding-inline: var(--space-3);
+  pointer-events: none;
+}
+
+.dock {
+  pointer-events: auto;
+  max-width: 100%;
+  background-color: var(--bg-bar);
+  border: var(--border-width-thin) solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-1);
+}
+
+.dock__list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.dock__link {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+
+.dock__link:hover {
+  color: var(--text-primary);
+}
+
+.dock__link.is-active {
+  color: var(--text-primary);
+}
+
+.dock__active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-primary-soft);
+  border: var(--border-width-thin) solid var(--accent-primary-border);
+  z-index: 0;
+}
+
+.dock__icon,
+.dock__label {
+  position: relative;
+  z-index: 1;
+}
+
+.dock__label {
+  font-size: 0.65rem;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* --------------------------------------------------------------------------
+   12. Resume Modal Sheet
+   -------------------------------------------------------------------------- */
+.resume-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background-color: rgba(9, 9, 14, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.resume-sheet {
+  width: 100%;
+  max-width: 700px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background-color: var(--bg-elevated);
+  border: var(--border-width-thin) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.resume-sheet__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--border-width-thin) solid var(--border-subtle);
+}
+
+.resume-sheet__name {
+  margin-top: var(--space-1);
+  font-size: var(--text-2xl);
+}
+
+.resume-sheet__subtitle {
+  margin-top: 4px;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.resume-sheet__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.resume-sheet__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.resume-sheet__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.resume-sheet__heading {
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-widest);
+  color: var(--accent-primary);
+}
+
+.resume-sheet__text {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.resume-sheet__text--muted {
+  color: var(--text-secondary);
+}
+
+.resume-sheet__projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.resume-sheet__project {
+  padding: var(--space-3);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resume-sheet__project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.resume-sheet__scope,
+.resume-sheet__stack {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.resume-sheet__footer {
+  padding-top: var(--space-4);
+  border-top: var(--border-width-thin) solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.resume-sheet__stage-note {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 639px) {
+  .hero-intro__meta {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-intro__meta-row {
+    border-right: 0;
+    border-bottom: var(--border-width-thin) solid var(--border-subtle);
+  }
+
+  .hero-intro__meta-row:last-child {
+    border-bottom: 0;
+  }
+
+  .dock {
+    width: 100%;
+  }
+
+  .dock__list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .dock__link {
+    padding: var(--space-2) var(--space-1);
+  }
+
+  .dock__label {
+    font-size: 0.62rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .ui-window__index,
+  .ui-window__status {
+    display: inline-flex;
+  }
+
+  .dock__link {
+    flex-direction: row;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .dock__label {
+    font-size: var(--text-xs);
+  }
+}
+
+@media (min-width: 768px) {
+  .top-nav__links {
+    display: flex;
+  }
+
+  .top-nav__menu-toggle,
+  .top-nav__mobile-drawer {
+    display: none;
+  }
+
+  .hero-intro__grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.9fr);
+    gap: var(--space-8);
+  }
+
+  .workspace-col-left {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .workspace-grid--focused-profile .workspace-col-left,
+  .workspace-grid--focused-current .workspace-col-left {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .workspace-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-6);
+  }
+
+  .workspace-grid--focused-profile,
+  .workspace-grid--focused-current,
+  .workspace-grid--focused-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-col-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. Print Rules (for Resume Sheet)
+   -------------------------------------------------------------------------- */
+@media print {
+  .top-nav,
+  .dock-wrapper,
+  .no-print,
+  .skip-link {
+    display: none !important;
+  }
+
+  .resume-backdrop {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+
+  .resume-sheet {
+    max-height: none;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+}

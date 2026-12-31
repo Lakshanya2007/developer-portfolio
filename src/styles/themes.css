@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Dark-only colour system, built strictly from the brand palette:
+     Midnight Black #09090E · Ivory #F5F2F4 · Deep Burgundy #762342 · Electric Violet #9147FF
+   Lighter burgundy/violet tints exist only to keep small text legible on dark.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-primary: var(--palette-midnight-black);
+  --bg-secondary: #101018;
+  --bg-elevated: #161622;
+  --bg-burgundy: #1A0D15;
+  --bg-violet: #120D20;
+  --bg-surface-subtle: rgba(245, 242, 244, 0.035);
+  --bg-surface-hover: rgba(245, 242, 244, 0.07);
+  --bg-bar: #0C0C13;
+
+  /* Typography */
+  --text-primary: var(--palette-ivory);
+  --text-secondary: rgba(245, 242, 244, 0.78);
+  --text-muted: rgba(245, 242, 244, 0.58);
+  --text-inverse: var(--palette-midnight-black);
+
+  /* Brand accents */
+  --accent-primary: var(--palette-electric-violet);
+  --accent-primary-hover: #A466FF;
+  --accent-primary-text: #B185FF;
+  --accent-primary-soft: rgba(145, 71, 255, 0.14);
+  --accent-primary-border: rgba(145, 71, 255, 0.42);
+
+  --accent-secondary: var(--palette-deep-burgundy);
+  --accent-secondary-hover: #8E2C51;
+  --accent-secondary-text: #E07A9F;
+  --accent-secondary-soft: rgba(118, 35, 66, 0.28);
+  --accent-secondary-border: rgba(160, 52, 95, 0.6);
+
+  /* Borders */
+  --border-subtle: rgba(245, 242, 244, 0.09);
+  --border-default: rgba(245, 242, 244, 0.16);
+  --border-strong: rgba(245, 242, 244, 0.3);
+
+  /* Focus & selection */
+  --focus-ring-color: #B185FF;
+  --focus-ring-offset-color: var(--palette-midnight-black);
+  --selection-bg: var(--palette-electric-violet);
+  --selection-text: var(--palette-ivory);
+
+  /* Elevation (flat, no glow) */
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
